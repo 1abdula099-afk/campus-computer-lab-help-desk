@@ -58,21 +58,35 @@ The page and its stylesheet returned **200 OK**, meaning the server successfully
 
 **Own feature:** [After merging your branch, describe the low-space warning and report the test you ran to trigger it.]
 
-## 5. Cloud and virtual-machine plan
+## 5. Cloud and Virtual Machine Plan
 
-| Location / service | What I would put there | Service model and reason |
+### Recommended design
+
+| Component | Recommended solution | Service model |
 |---|---|---|
-| Local lab computer | Working CSV and SQLite database used during the lab | Local storage; quick access for staff. Access should be limited to authorized lab staff. |
-| University-approved cloud drive | Encrypted/permission-controlled backup copy and the fictional sharing demonstration file | SaaS (the provider supplies a ready-to-use file-storage application). Share only with a named classmate as Viewer, then remove that access. |
-| Isolated Linux virtual machine | Linux practice and testing with no real student records | IaaS if the university provides a hosted VM; the provider supplies virtual computing infrastructure. A locally hosted VirtualBox VM is local virtualization, not a hosted cloud service. |
+| Local storage | Keep the working CSV files and SQLite database on the lab computer. | Local storage |
+| Cloud storage | Store a backup copy of the device records in an approved cloud drive. | SaaS |
+| Linux testing | Use a separate Linux virtual machine for safely testing Linux tools. | IaaS if cloud-hosted; local virtualization if using VirtualBox on the lab computer. |
 
-| Risk | Reduction |
+### Justification
+
+Local storage provides quick access to the working device records. Cloud storage provides an additional backup in case local files are lost. A virtual machine provides an isolated environment for testing Linux tools without directly modifying the main computer.
+
+### Security risks and mitigation
+
+| Risk | Mitigation |
 |---|---|
-| Unauthorized access to cloud files | Share with named accounts only, use Viewer permission, enable multi-factor authentication where available, and remove access after the demonstration. |
-| Accidental deletion or ransomware | Keep a separate backup/version history and test that a backup can be restored. |
-| Unsafe Linux experiments affecting the main computer | Use a VM snapshot, avoid real records, and use an isolated/NAT network unless the lab requires otherwise. |
+| Unauthorized access to cloud records | Restrict access to named accounts, use Viewer permissions and enable MFA. |
+| Accidental deletion or ransomware | Maintain separate backups and use version history. |
+| Unsafe Linux experiments affecting the main system | Use VM snapshots, fictional data and appropriate isolation. |
 
-**Sharing evidence:** [Add the actual evidence of Viewer access and, if requested by your instructor, the access-removal confirmation.]
+### File sharing demonstration
+
+The fictional file `sharing_demo.txt` was shared with a named user using Viewer permission. After the demonstration, the user's access was removed.
+
+Evidence:
+- `evidence/10_cloud_viewer_access.png`
+- `evidence/11_cloud_access_removed.png`
 
 ## 6. Problem faced, solution and improvement
 **Problem I actually faced:** [Describe a real issue you encountered while completing this lab.]
