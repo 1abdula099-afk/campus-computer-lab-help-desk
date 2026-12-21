@@ -1,0 +1,7 @@
+Campus Lab Backup Demonstration
+Device ID: D999
+Device type: Desktop
+Status: Spare
+Assigned to: Demo User
+
+This is fictional demonstration data only.
